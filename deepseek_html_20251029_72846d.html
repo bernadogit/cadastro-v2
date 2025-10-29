@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Trabalho - Cadastro para Oportunidades</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #27ae60;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%2327ae60" opacity="0.05"/><path d="M30,20 L70,20 L70,40 L30,40 Z" fill="%2327ae60" opacity="0.1"/><text x="50" y="35" font-family="Arial" font-size="10" text-anchor="middle" fill="%2327ae60" opacity="0.2">R$</text><path d="M20,60 L80,60 L80,80 L20,80 Z" fill="%2327ae60" opacity="0.1"/><text x="50" y="75" font-family="Arial" font-size="10" text-anchor="middle" fill="%2327ae60" opacity="0.2">R$</text></svg>');
+            background-size: 200px;
+            z-index: -1;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ffffff" opacity="0.05"/><path d="M30,20 L70,20 L70,40 L30,40 Z" fill="%23ffffff" opacity="0.1"/><text x="50" y="35" font-family="Arial" font-size="10" text-anchor="middle" fill="%23ffffff" opacity="0.2">R$</text></svg>');
+            background-size: 150px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        nav {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--light);
+        }
+
+        nav a.active {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--secondary);
+            background-color: #f0fff4;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        section {
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        section p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        section.active {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            padding: 4rem 2rem;
+            transform: translateY(-5px);
+        }
+        
+        section.active h2 {
+            font-size: 2.3rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--secondary), #219653);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-submit:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .confirmation-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .confirmation-screen.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .confirmation-icon {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+        
+        .confirmation-message {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .confirmation-submessage {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--secondary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            section {
+                padding: 2rem 1.5rem;
+            }
+            
+            section.active {
+                padding: 3rem 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .confirmation-message {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-screen" id="confirmation-screen">
+        <div class="confirmation-icon">✅</div>
+        <div class="confirmation-message">Seu formulário foi enviado!</div>
+        <div class="confirmation-submessage">Aguarde o nosso retorno em breve. Entraremos em contato pelo email ou telefone informado.</div>
+    </div>
+
+    <header>
+        <div>
+            <h1>Conecta Trabalho</h1>
+            <p>Conectando pessoas em situação de vulnerabilidade a oportunidades de trabalho</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div>
+            <ul>
+                <li><a href="#cadastro">Cadastro</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main>
+        <section id="cadastro">
+            <div class="form-container">
+                <h2>Cadastre-se para Oportunidades</h2>
+                <p>Preencha o formulário abaixo para se cadastrar em nosso banco de talentos. Empresas parceiras terão acesso ao seu perfil e poderão entrar em contato com oportunidades de trabalho.</p>
+                
+                <!-- FORMULÁRIO NETLIFY - VERSÃO SIMPLIFICADA QUE FUNCIONA -->
+                <form 
+                    name="cadastro-conecta-trabalho"
+                    method="POST"
+                    netlify
+                    data-netlify="true"
+                    id="registration-form"
+                >
+                    <!-- Campo oculto obrigatório do Netlify -->
+                    <input type="hidden" name="form-name" value="cadastro-conecta-trabalho">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cidade">Cidade *</label>
+                            <input type="text" id="cidade" name="cidade" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="situacao">Situação Atual *</label>
+                        <select id="situacao" name="situacao" required>
+                            <option value="">Selecione sua situação</option>
+                            <option value="desempregado">Desempregado</option>
+                            <option value="morador-rua">Morador de Rua</option>
+                            <option value="subemprego">Trabalho Informal/Subemprego</option>
+                            <option value="outro">Outra situação</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="habilidades">Habilidades e Experiências *</label>
+                        <textarea id="habilidades" name="habilidades" rows="4" required placeholder="Descreva suas habilidades, experiências profissionais, cursos, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interesses">Áreas de Interesse</label>
+                        <textarea id="interesses" name="interesses" rows="3" placeholder="Quais tipos de trabalho você tem interesse?"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="disponibilidade">Disponibilidade *</label>
+                        <select id="disponibilidade" name="disponibilidade" required>
+                            <option value="">Selecione sua disponibilidade</option>
+                            <option value="integral">Tempo Integral</option>
+                            <option value="meio-periodo">Meio Período</option>
+                            <option value="horario-flexivel">Horário Flexível</option>
+                            <option value="fins-semana">Fins de Semana</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Pretenção Salarial</label>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="pretensao-min" name="pretensao_min" placeholder="Valor mínimo (R$)">
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="pretensao-max" name="pretensao_max" placeholder="Valor máximo (R$)">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="termos" name="termos" value="sim" required>
+                        <label for="termos">Concordo com os termos de uso e política de privacidade *</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="compartilhamento" name="compartilhamento" value="sim">
+                        <label for="compartilhamento">Autorizo o compartilhamento dos meus dados com empresas parceiras</label>
+                    </div>
+                    
+                    <div class="loading" id="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Enviando formulário...</p>
+                    </div>
+                    
+                    <div class="error-message" id="error-message">
+                        Ocorreu um erro ao enviar o formulário. Tente novamente ou entre em contato conosco.
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" id="btn-submit">Enviar Cadastro</button>
+                </form>
+            </div>
+        </section>
+        
+        <section id="como-funciona">
+            <h2>Como Funciona</h2>
+            <p>Nosso processo é simples e transparente, criado para conectar você a oportunidades reais de trabalho.</p>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Cadastro</h3>
+                    <p>Preencha nosso formulário com suas informações, habilidades e interesses profissionais.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Análise do Perfil</h3>
+                    <p>Nossa equipe analisa seu perfil e entra em contato para conhecer melhor suas necessidades.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Divulgação</h3>
+                    <p>Seu perfil é divulgado para empresas parceiras que buscam talentos como você.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Oportunidades</h3>
+                    <p>Empresas interessadas entram em contato diretamente com você para entrevistas.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Processamento do formulário - VERSÃO QUE FUNCIONA
+        function processarFormulario() {
+            const formulario = document.getElementById('registration-form');
+            const telaConfirmacao = document.getElementById('confirmation-screen');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('error-message');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            formulario.addEventListener('submit', function(e) {
+                // Validação básica
+                const camposObrigatorios = formulario.querySelectorAll('[required]');
+                let valido = true;
+
+                camposObrigatorios.forEach(campo => {
+                    if (!campo.value.trim()) {
+                        valido = false;
+                        campo.style.borderColor = '#e74c3c';
+                    } else {
+                        campo.style.borderColor = '#ddd';
+                    }
+                });
+
+                if (!valido) {
+                    e.preventDefault();
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                    return;
+                }
+
+                // Mostrar loading
+                loading.style.display = 'block';
+                errorMessage.style.display = 'none';
+                btnSubmit.disabled = true;
+
+                // O Netlify vai processar o formulário automaticamente
+                // Nós apenas mostramos a confirmação
+                setTimeout(() => {
+                    // Mostrar tela de confirmação
+                    telaConfirmacao.classList.add('active');
+                    
+                    // Desabilitar formulário
+                    const campos = formulario.querySelectorAll('input, select, textarea, button');
+                    campos.forEach(campo => {
+                        campo.disabled = true;
+                    });
+                    
+                    // Ocultar loading
+                    loading.style.display = 'none';
+                }, 2000);
+
+                // O formulário será enviado normalmente pelo Netlify
+                // Não precisamos fazer fetch manualmente
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            processarFormulario();
+            
+            // Verificar se há parâmetros de sucesso na URL (após redirecionamento)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === 'true') {
+                document.getElementById('confirmation-screen').classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
